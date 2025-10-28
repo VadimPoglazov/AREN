@@ -1,0 +1,8 @@
+# requirements.txt
+langchain
+llama-cpp-python
+sentence-transformers
+chromadb
+opencv-python
+SpeechRecognition
+pyttsx3

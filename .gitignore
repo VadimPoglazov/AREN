@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite
+*.db
+*.log
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Models
+models/
+*.gguf
+
+# Local memory
+memory/core.json
+memory/context.db
+memory/longterm.faiss
+
+# Secrets / API keys
+*.env
+config/aren_config.yaml
