@@ -1,0 +1,102 @@
+{
+  "users": {
+    "Вадим": {
+      "name": "Вадим"
+    }
+  },
+  "dialog_log": [
+    {
+      "role": "user",
+      "content": "Как дела",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:20:06.282908"
+    },
+    {
+      "role": "user",
+      "content": "Как делп",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:29:17.170898"
+    },
+    {
+      "role": "aren",
+      "content": "Привет, Вадим! Как я могу помочь тебе сегодня?",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:29:18.388772"
+    },
+    {
+      "role": "user",
+      "content": "Посоветуй хороший детективній фильм",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:29:51.782170"
+    },
+    {
+      "role": "aren",
+      "content": "Конечно, я рекомендую посмотреть фильм \"Загадочная история Бенджамина Баттона\".",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:29:54.113841"
+    },
+    {
+      "role": "user",
+      "content": "Спасибо",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:30:03.611961"
+    },
+    {
+      "role": "aren",
+      "content": "Пожалуйста!",
+      "user": "Вадим",
+      "timestamp": "2025-10-28T15:30:04.688254"
+    },
+    {
+      "role": "user",
+      "content": "Привет",
+      "timestamp": "2025-10-28T18:34:14.762152"
+    },
+    {
+      "role": "aren",
+      "content": "Привет, Вадим! Как твои дела?",
+      "timestamp": "2025-10-28T18:34:14.763504"
+    },
+    {
+      "role": "user",
+      "content": "Объясни теорию относительности простыми словами",
+      "timestamp": "2025-10-28T18:34:32.517735"
+    },
+    {
+      "role": "aren",
+      "content": "(Gemini API error: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyAudNP4zdC5LpLshaDTDvXdWQLhd8VoB_Q)",
+      "timestamp": "2025-10-28T18:34:32.518740"
+    },
+    {
+      "role": "user",
+      "content": "Объясни теорию относительности простыми словами",
+      "timestamp": "2025-10-28T18:38:38.691226"
+    },
+    {
+      "role": "aren",
+      "content": "(Gemini API error: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyAudNP4zdC5LpLshaDTDvXdWQLhd8VoB_Q)",
+      "timestamp": "2025-10-28T18:38:38.693034"
+    },
+    {
+      "role": "user",
+      "content": "Как твои дела",
+      "timestamp": "2025-10-28T19:16:43.616020"
+    },
+    {
+      "role": "aren",
+      "content": "Привет, Вадим! Мои дела отлично, спасибо за интерес. Как твои?",
+      "timestamp": "2025-10-28T19:16:43.617666"
+    },
+    {
+      "role": "user",
+      "content": "Тоже неплохо продолжаю работать над проектом",
+      "timestamp": "2025-10-28T19:17:07.123146"
+    },
+    {
+      "role": "aren",
+      "content": "Хорошо, удачи с проектом!",
+      "timestamp": "2025-10-28T19:17:07.123537"
+    }
+  ],
+  "profiles": {}
+}

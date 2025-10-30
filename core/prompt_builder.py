@@ -1,66 +1,33 @@
 # core/prompt_builder.py
-import yaml
-import os
 
 class PromptBuilder:
-    def __init__(self, prompts_dir: str, default_lang: str = "en"):
-        self.prompts_dir = prompts_dir
-        self.default_lang = default_lang
-        self.templates = {}
-        self.load_templates(default_lang)
+    """Responsible for building clean prompts for Aren"""
 
-    def load_templates(self, lang: str):
-        """Load YAML prompt templates for given language."""
-        path = os.path.join(self.prompts_dir, f"{lang}.yaml")
-        if os.path.exists(path):
-            with open(path, "r", encoding="utf-8") as f:
-                self.templates = yaml.safe_load(f)
-        else:
-            raise FileNotFoundError(f"Prompt template not found: {path}")
+    def __init__(self, system_prompt: str):
+        self.system_prompt = system_prompt
 
-    def build_prompt(self, context: list, user_name: str, user_info: dict, user_message: str):
+    def build_prompt(self, context, user_name, user_info, user_message):
         """
-        Build final prompt to send to LLM.
-        context: list of dicts {"user": ..., "aren": ...}
-        user_name: str
-        user_info: dict, must include 'language'
-        user_message: str
+        Build prompt for LLM — minimal, clean, deterministic.
         """
+        dialogue_str = self._format_dialogue(context)
+        user_info_str = self._format_user_info(user_name, user_info)
 
-        lang = user_info.get("language", self.default_lang)
-        if lang != self.default_lang and lang not in self.templates:
-            # fallback to default
-            self.load_templates(self.default_lang)
-        else:
-            self.load_templates(lang)
-
-        parts = []
-
-        # Intro only for the first message
-        if not any("intro_shown" in c for c in context):
-            parts.append(self.templates.get("intro", ""))
-
-        # User info
-        if user_info:
-            user_info_str = ", ".join(f"{k}={v}" for k, v in user_info.items())
-            parts.append(self.templates.get("user_info_template", "User info: {user_info}").format(user_info=user_info_str))
-
-        # Conversation context (last N messages)
-        window = 6
-        ctx_lines = []
-        for c in context[-window:]:
-            user_text = c.get("user", "")
-            aren_text = c.get("aren", "")
-            ctx_lines.append(f"{user_name if user_text == '' else user_text}: {aren_text}" if aren_text else f"{user_text}")
-        context_str = "\n".join(ctx_lines)
-        parts.append(self.templates.get("context_template", "Conversation context:\n{context}").format(context=context_str))
-
-        # System instruction
-        parts.append(self.templates.get("system_instruction", ""))
-
-        # Last user message
-        parts.append(f"{user_name}: {user_message}")
-        parts.append("Aren:")
-
-        prompt = "\n".join(parts)
+        prompt = (
+            f"{self.system_prompt}\n\n"
+            f"{user_info_str}\n\n"
+            f"Recent dialogue:\n{dialogue_str}\n\n"
+            f"Instruction: Respond only to the last user message.\n"
+            f"Do not create new user lines. Stay concise and natural.\n\n"
+            f"{user_name}: {user_message}\n\nAren:"
+        )
         return prompt
+
+    def _format_dialogue(self, context):
+        return "\n".join([f"{turn['role'].capitalize()}: {turn['content']}" for turn in context[-6:]])
+
+    def _format_user_info(self, user_name, user_info):
+        info_parts = [f"name={user_name}"]
+        for key, value in user_info.items():
+            info_parts.append(f"{key}={value}")
+        return "User info: " + ", ".join(info_parts)
